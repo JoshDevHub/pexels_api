@@ -1,0 +1,16 @@
+<h1>Pexels API</h1>
+
+<%= form_with(url: "/home", method: :get) do |form| %>
+  <%= form.label :collection_id %>
+  <%= form.text_field :collection_id %>
+
+  <%= form.submit "Get collection" %>
+<% end %>
+
+<% if @images.present? %>
+  <h2>Images!</h2>
+
+  <% @images.each do |image| %>
+    <%= image_tag image %>
+  <% end %>
+<% end %>
