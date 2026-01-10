@@ -1,7 +1,7 @@
 class PexelCollection
   include HTTParty
 
-  def self.fetch_images(...) = new(...).fetch_images
+  def self.fetch_images(id) = new(id).fetch_images
 
   def initialize(id)
     @id = id
@@ -18,7 +18,7 @@ class PexelCollection
   def fetch_images
     response = Response.new(
       body: self.class.get("/#{@id}/"),
-      size: "small"
+      img_size: "small"
     )
 
     response.img_srcs
